@@ -6,6 +6,8 @@ import gyakorlas as gy
 
 #pa.input_output() #Függvény hívása a könvtárból
 
-pk.tuple_things()
-pk.dictionary()
-pk.matrices()
+list_1 = pk.generate_list(100)
+print(list_1)
+pk.bubblesort(list_1)
+print(list_1)
+

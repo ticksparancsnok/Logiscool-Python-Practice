@@ -1,0 +1,6 @@
+nev,osztaly,mateketlag
+boti,10,3.8
+csanád,10,3.67
+máté,7,5
+zalán,9,2.6
+beni,15,4.3

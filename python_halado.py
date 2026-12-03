@@ -127,3 +127,63 @@ def sepEnd():
 
 def sum_numbers():
     print(123 + 0b1011101 + 0o723 + 0x51da)
+
+
+"""Filekezelés"""
+def openfile():
+    f = open("Logiscool Python Practice/adat/textfile.txt", "r", encoding="utf8") # v = filemegnyitás(file neve, hozzáférési mód, file kódolása)
+    data = f.read()
+    f.close()
+    return data
+
+def openfilechars():
+    f = open("Logiscool Python Practice/adat/textfile.txt", "r", encoding="utf8")
+    print(f.read(6))
+    f.seek(100)
+    print(f.read(6))
+    f.close()
+
+def openfilelines():
+    f = open("Logiscool Python Practice/adat/textfile.txt", "r", encoding="utf8")
+    lines = f.readlines()
+    for l in range(len(lines)):
+        if l % 2 == 0:
+            print(lines[l], end="")
+    f.close()
+
+def getdata(filename):
+    f = open(filename, "r", encoding="utf8")
+    lista = f.readlines()
+    print(lista)
+    f.close()
+    return lista
+
+def datasort():
+    data = getdata("Logiscool Python Practice/adat/diakok.txt")
+    for i in range(len(data)):
+        data[i] = data[i].strip("\n").split(",")
+    print(data)
+
+def createfile(Filename):
+    f = open(Filename+".txt","w")
+    f.close()
+
+def writeToFile(Filename):
+    f = open(Filename+".txt","w+")
+    f.write("Hello World")
+    f.seek(0)
+    print(f.read())
+    f.close()
+
+#writeToFile("Logiscool Python Practice/adat/diakok2")
+
+"""csinálj egy függvényt ami létrehoz egy szamok.txt filet -> irjuk bele a számokat 1-100 + pontosvesszővel elválasztva"""
+
+def add_numbers_to_file(Filename):
+    f = open(Filename+".txt","w+")
+    for i in range(100):
+        f.write(str(i)+"; ")
+    print(f.read())
+    f.close()
+
+add_numbers_to_file("Logiscool Python Practice/adat/szam")

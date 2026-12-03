@@ -80,25 +80,25 @@ def matrices():
             row.append(0)
     print(matrix_a)
 
+def generate_list(lenght):
+    lista = []
+    for i in range(lenght):
+        lista.append(random.randrange(0,100))
+    return(lista)
 
-def swap(lista,a,b):
+def swap(list_swap,x,y):
     """temp = 0
-    temp = lista[a]
-    lista[a] = lista [b]"""
-    lista[a], lista[b] = lista[b], lista[a] # Két listaelem cseréje
-    # selection sort
-    # Insertion sort
+    temp = list_swap[x]
+    list_swap[x] = list_swap[y]"""
+    list_swap[x], list_swap[y] = list_swap[y], list_swap[x] # Két listaelem cseréje
 
 def bubblesort(lista):
     n = len(lista)
     for i in range(n):
-        swapped = False
         for j in range(0, n - i - 1):
             if lista[j] > lista[j + 1]:
-                lista[j], lista[j + 1] = lista[j + 1], lista[j]
-                swapped = True
-        if not swapped:
-            break
+                lista[j], lista[j+1] = lista[j+1], lista[j]
+    return lista
 
 def selectionsort(lista):
     size = len(lista)
@@ -123,10 +123,4 @@ def insertionsort(lista):
             lista[j + 1] = lista[j]
             j -= 1
         lista[j + 1] = key
-
-
-def generate_list(lenght):
-    lista = []
-    for i in range(lenght):
-        lista.append(random.randrange(0,100))
-    return(lista)
+        

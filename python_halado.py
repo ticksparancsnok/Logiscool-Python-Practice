@@ -1,7 +1,9 @@
 """
-file műveletek
 tuple
 """
+import csv
+
+import pandas as pd
 
 
 ### Bitwise
@@ -148,8 +150,9 @@ def openfilelines():
     lines = f.readlines()
     for l in range(len(lines)):
         if l % 2 == 0:
-            print(lines[l], end="")
+            print(lines[l], end=";")
     f.close()
+
 
 def getdata(filename):
     f = open(filename, "r", encoding="utf8")
@@ -163,6 +166,8 @@ def datasort():
     for i in range(len(data)):
         data[i] = data[i].strip("\n").split(",")
     print(data)
+
+
 
 def createfile(Filename):
     f = open(Filename+".txt","w")
@@ -187,3 +192,47 @@ def add_numbers_to_file(Filename):
     f.close()
 
 add_numbers_to_file("Logiscool Python Practice/adat/szam")
+
+"""CSV Filekezelés"""
+def openCsv():
+    csvfile = open("Logiscool Python Practice/adat/oscar_age_female.csv", newline='') # Filemegnyitás
+    data = csv.reader(csvfile, delimiter=" ") # adatkiemelés -> mátrixba
+    for row in data:
+        print(' '.join(row))
+
+
+def openWPandas():
+    csvfile = pd.read_csv("Logiscool Python Practice/adat/oscar_age_female.csv") # Pandas könyvtár automatikusan felismeri és rendezi az adatokat
+    print(csvfile.head(10)) # csak az első "10" sort adjuk vissza
+
+def openCols():
+    csvfile = pd.read_csv("Logiscool Python Practice/adat/oscar_age_female.csv") 
+    print(csvfile.head(20))
+    summ = csvfile["Age"].sum() # Az age oszlop értékeinek összege
+    print("Az életkorok összege" ,str(summ), "év")
+
+
+def averageAge():
+    csvfile = pd.read_csv("Logiscool Python Practice/adat/oscar_age_female.csv")
+    summ = csvfile["Age"].sum()
+    rows = len(csvfile["Age"]) # sorok száma
+    avg1 = summ/rows
+    return avg1
+
+def oldestWinner():
+    csvfile = pd.read_csv("Logiscool Python Practice/adat/oscar_age_female.csv")
+    max_age = max(csvfile["Age"])
+    myrow = csvfile[csvfile["Age"] == max_age] # Sor megtalálása adott értékkel
+    return myrow.iloc[0,4] # Egy adott sor adott oszlopának értéke
+
+def findData():
+    csvfile = pd.read_csv("Logiscool Python Practice/adat/oscar_age_female.csv", usecols=["Year", "Movie"])
+    myRow = csvfile[csvfile["Movie"].str.contains("Fargo", case=False, na=False)]
+    print(myRow)
+    #print(str(myRow.iloc[0, 1]) + " won the Oscar in " + str(myRow.iloc[0, 0]))
+    #print(str(myrow.iloc[0,2]) + "Won in:" + str(myrow.iloc[0,1]))
+
+
+#print("Az életkorok átlaga:", str(averageAge()))
+#print(oldestWinner())
+#findData()
